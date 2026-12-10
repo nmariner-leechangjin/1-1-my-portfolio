@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480" role="img" aria-labelledby="portraitTitle portraitDesc">
+  <title id="portraitTitle">이창진 프로필 일러스트</title>
+  <desc id="portraitDesc">안경을 쓴 인물을 단순한 도형과 두 가지 색으로 표현한 프로필 그림입니다.</desc>
+
+  <defs>
+    <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#e4d8c1" stroke-width="1"></path>
+    </pattern>
+  </defs>
+
+  <rect width="400" height="480" fill="#f3ebda"></rect>
+  <rect width="400" height="480" fill="url(#gridPattern)" opacity="0.75"></rect>
+
+  <circle cx="200" cy="198" r="128" fill="#e9dcc2"></circle>
+  <circle cx="200" cy="198" r="128" fill="none" stroke="#b4471f" stroke-width="1.5" stroke-dasharray="4 9" opacity="0.5"></circle>
+
+  <path d="M60 168 A 140 140 0 0 1 340 168" fill="none" stroke="#b4471f" stroke-width="1.5" opacity="0.35"></path>
+  <path d="M78 204 A 122 122 0 0 1 322 204" fill="none" stroke="#b4471f" stroke-width="1.5" opacity="0.2"></path>
+
+  <g fill="#b4471f" opacity="0.55">
+    <circle cx="66" cy="300" r="3"></circle>
+    <circle cx="334" cy="268" r="3"></circle>
+    <circle cx="96" cy="96" r="2.5"></circle>
+    <circle cx="312" cy="112" r="2.5"></circle>
+  </g>
+
+  <g fill="#24221b">
+    <path d="M92 480 C92 386 138 332 200 332 C262 332 308 386 308 480 Z"></path>
+    <rect x="180" y="286" width="40" height="58" rx="10"></rect>
+    <ellipse cx="200" cy="216" rx="64" ry="76"></ellipse>
+    <circle cx="134" cy="222" r="11"></circle>
+    <circle cx="266" cy="222" r="11"></circle>
+  </g>
+
+  <path d="M150 168 C162 128 238 128 250 168" fill="none" stroke="#f3ebda" stroke-width="4" stroke-linecap="round" opacity="0.28"></path>
+
+  <g fill="none" stroke="#f3ebda" stroke-width="3.2">
+    <rect x="158" y="204" width="36" height="28" rx="8"></rect>
+    <rect x="206" y="204" width="36" height="28" rx="8"></rect>
+    <path d="M194 216 H206" stroke-linecap="round"></path>
+    <path d="M158 214 L138 210" stroke-linecap="round"></path>
+    <path d="M242 214 L262 210" stroke-linecap="round"></path>
+  </g>
+
+  <g fill="#f3ebda">
+    <circle cx="176" cy="218" r="2.6"></circle>
+    <circle cx="224" cy="218" r="2.6"></circle>
+  </g>
+
+  <path d="M182 254 Q200 268 218 254" fill="none" stroke="#f3ebda" stroke-width="3.2" stroke-linecap="round"></path>
+  <path d="M172 240 L164 246" fill="none" stroke="#b4471f" stroke-width="2" stroke-linecap="round" opacity="0.5"></path>
+  <path d="M228 240 L236 246" fill="none" stroke="#b4471f" stroke-width="2" stroke-linecap="round" opacity="0.5"></path>
+
+  <path d="M176 340 L200 384 L224 340" fill="none" stroke="#f3ebda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"></path>
+  <path d="M200 388 V480" stroke="#f3ebda" stroke-width="1.5" opacity="0.18"></path>
+  <circle cx="258" cy="424" r="13" fill="none" stroke="#f08a4b" stroke-width="2" opacity="0.65"></circle>
+  <circle cx="258" cy="424" r="4" fill="#f08a4b" opacity="0.65"></circle>
+
+  <g stroke="#b4471f" stroke-width="1.4" opacity="0.5" fill="none">
+    <path d="M24 44 V24 H44"></path>
+    <path d="M376 44 V24 H356"></path>
+    <path d="M24 436 V456 H44"></path>
+    <path d="M376 436 V456 H356"></path>
+  </g>
+
+  <line x1="24" y1="414" x2="376" y2="414" stroke="#ded4c1" stroke-width="1"></line>
+  <text x="24" y="440" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2" fill="#6f6a5d">PORTRAIT</text>
+  <text x="376" y="440" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2" fill="#6f6a5d">2026</text>
+</svg>
