@@ -64,9 +64,10 @@ GitHub API로 저장소 목록을 실시간으로 불러와 Projects 섹션에 �
 | 네비게이션 스타일 | 스크롤 시 배경·테두리·그림자 변경 | **60px 이상** |
 | 다크 모드 | 토글 시 `html[data-theme]` 전환, 선택값을 `localStorage`에 저장해 새로고침 후에도 유지 | — |
 | 스크롤 애니메이션 | `IntersectionObserver`로 화면에 들어온 요소에 `is-visible` 클래스 추가 | **threshold 0.2** |
-| 폼 유효성 검사 | 이름·이메일·메시지 필수값 + 이메일 정규식 검증, 필드 바로 아래 에러 메시지, `event.preventDefault()` 후 성공 메시지 | — |
+| 폼 유효성 검사 | 이름·이메일·메시지 필수값 + 이메일 정규식 검증, 필드 바로 아래 에러 메시지, `event.preventDefault()` 처리 | — |
 | 언어별 필터 (보너스) | `filter()`로 언어별 저장소만 표시, `전체 / Python / 기타` 버튼 | — |
 | 타이핑 효과 (보너스) | Hero 문구를 한 글자씩 출력·삭제 반복 | — |
+| 폼 실제 전송 (보너스) | Formspree 엔드포인트로 `fetch` POST 전송 및 성공/실패 안내 | — |
 | 시스템 다크 모드 감지 (보너스) | 저장된 값이 없으면 `prefers-color-scheme`을 따라 시작 | — |
 
 ### 4-2. 상태 관리 흐름 (이벤트 → 상태 변경 → 화면 업데이트)
@@ -182,8 +183,9 @@ const projectsState = {
    - **언어 목록 추출**: `getLanguages(repos)`에서 `repos.map(({ language }) => language || '기타')`로 언어명만 뽑아 `new Set()`으로 중복을 제거해 필터 버튼을 생성합니다.
    - **언어 필터링**: `renderProjects()`에서 `filter === 'all'`이면 전체, 아니면 `repos.filter(({ language }) => (language || '기타') === filter)`로 조건에 맞는 저장소만 추립니다.
    - **카드 HTML 변환**: 추려진 `visibleRepos`에 `visibleRepos.map(createProjectCard).join('')`을 적용해 각 저장소 객체를 `<article class="project-card">` 문자열로 바꾼 뒤 `projectGrid.innerHTML`에 한 번에 렌더링합니다.
-4. **폼 유효성 검사 (`initForm`)**
+4. **폼 유효성 검사 및 실제 전송 (`initForm`)**
    - 각 입력 필드의 `input`(에러가 떠 있을 때 즉시 재검증) · `blur`(포커스 이동 시 검증) · 폼 `submit`(`event.preventDefault()` 후 전체 검증) 이벤트 발생 → `validators`로 필수값·이메일 정규식·최소 길이(5자) 확인 → `setFieldError()`가 `.field.invalid` 클래스와 `#필드-error` 문구를 즉시 갱신합니다.
+   - 검증 통과 시 `fetch(FORMSPREE_ENDPOINT, { method: 'POST', ... })`를 `async/await` + `try/catch`로 전송하고, 성공 시 폼 초기화 및 완료 안내, 실패 시 에러 안내를 표시합니다.
 
 ---
 

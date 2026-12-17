@@ -8,6 +8,7 @@
 /* ---------- 0. 상수 ---------- */
 const GITHUB_USER = 'nmariner-leechangjin';
 const GITHUB_API = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=12`;
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkjbvolj';
 
 const THEME_KEY = 'lcj-theme';
 const SCROLL_TOP_THRESHOLD = 300;
@@ -494,6 +495,7 @@ const initForm = () => {
       const errorElement = $(`#${fieldName}-error`);
       if (!errorElement || !errorElement.textContent) return;
       validateField(fieldName);
+      formSuccess.classList.remove('is-error');
       formSuccess.textContent = '';
     });
 
@@ -503,10 +505,11 @@ const initForm = () => {
     });
   });
 
-  contactForm.addEventListener('submit', (event) => {
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const firstInvalid = Object.keys(validators).find((fieldName) => validateField(fieldName));
+    formSuccess.classList.remove('is-error');
     formSuccess.textContent = '';
 
     if (firstInvalid) {
@@ -515,9 +518,36 @@ const initForm = () => {
       return;
     }
 
-    formSuccess.textContent = '메시지가 정상적으로 제출되었습니다. 확인 후 답변드리겠습니다.';
-    contactForm.reset();
-    Object.keys(validators).forEach((fieldName) => setFieldError(fieldName, ''));
+    const submitButton = $('.form-submit', contactForm);
+    const originalLabel = submitButton ? submitButton.textContent : '';
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = '전송 중…';
+    }
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(contactForm),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Formspree 요청 실패 (${response.status})`);
+      }
+
+      formSuccess.textContent = '메시지가 정상적으로 전송되었습니다. 확인 후 답변드리겠습니다.';
+      contactForm.reset();
+      Object.keys(validators).forEach((fieldName) => setFieldError(fieldName, ''));
+    } catch (error) {
+      formSuccess.classList.add('is-error');
+      formSuccess.textContent = '전송에 실패했습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.';
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalLabel;
+      }
+    }
   });
 };
 

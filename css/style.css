@@ -1086,6 +1086,10 @@ button {
   color: var(--teal);
 }
 
+.form-success.is-error {
+  color: var(--accent);
+}
+
 /* ---------- 9. Footer / Utilities ---------- */
 .site-footer {
   padding-block: 28px;

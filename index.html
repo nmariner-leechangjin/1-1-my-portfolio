@@ -243,10 +243,10 @@
             </li>
           </ul>
 
-          <p class="form-note mono">이 폼은 입력 검증 동작을 보여주기 위한 데모로, 실제로 전송되지는 않습니다.</p>
+          <p class="form-note mono">Formspree로 연동되어 작성하신 내용이 실제 이메일로 전송됩니다.</p>
         </div>
 
-        <form class="contact-form reveal" id="contact-form" novalidate>
+        <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/xkjbvolj" method="POST" novalidate>
           <div class="field">
             <label for="name">이름</label>
             <input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" aria-describedby="name-error">
